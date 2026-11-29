@@ -45,4 +45,5 @@ Das Menü jedes aktiven Loaders zeigt seine letzte Messung gegen seine Grenzen -
 > [!NOTE]
 > Das Redstone-Signal braucht MRadmin auf dem Server (es meldet, wann der nächste Neustart kommt). Ohne MRadmin gibt es den Knopf, aber kein Signal. Auf der Webkarte erscheint ein Loader mit Signal als Redstoneblock.
 
+- **❄ Schnee entfernen** gibt es nur, solange auf dem Server der Weihnachtsschnee von MRadmin fällt (23. Dezember bis 2. Januar, [Festliche Events](https://mrtechnology.marcelr.at/wiki/mradmin/events/)). Der Knopf entfernt den Event-Schnee im Bereich deines Loaders und hält ihn bis Januar schneefrei - damit Farmen ungestört laufen. Noch einmal klicken lässt es dort wieder schneien. Normaler Schnee (verschneite Biome, selbst gesetzter) bleibt immer unangetastet.
 - **Grenze anzeigen** zeichnet einen leuchtenden Zaun an die Außenkante des Bereichs, sichtbar auch durch Blöcke und nur für dich. Er verschwindet nach einer Weile von selbst.

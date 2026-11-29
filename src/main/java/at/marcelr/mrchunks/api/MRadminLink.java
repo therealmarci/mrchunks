@@ -98,6 +98,33 @@ public final class MRadminLink implements Listener {
         }
     }
 
+    /** Whether MRadmin's festive snow falls right now (then loaders get the button "remove snow"). */
+    public boolean festiveSnow() {
+        try {
+            return connected && MRadminModule.festiveSnow();
+        } catch (LinkageError | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Whether the area of this loader is kept free of the festive snow. */
+    public boolean snowFree(at.marcelr.mrchunks.Loader loader) {
+        try {
+            return connected && MRadminModule.snowFree(loader);
+        } catch (LinkageError | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Keeps the area of a loader free of the festive snow (removes it) or lets it snow again; -1 without MRadmin. */
+    public int setSnowFree(at.marcelr.mrchunks.Loader loader, boolean free) {
+        try {
+            return connected ? MRadminModule.setSnowFree(loader, free) : -1;
+        } catch (LinkageError | RuntimeException e) {
+            return -1;
+        }
+    }
+
     /** Link to the map of the player page in MRadmin, or "" if there is none (no MRadmin, squaremap or address). */
     public String mapUrl() {
         try {

@@ -147,6 +147,28 @@ final class MRadminModule implements AdminModule, WebModule {
         return next == null ? -1 : next.millisLeft();
     }
 
+    /** {@link MRadminService#festiveSnow()}: the snow of MRadmin's festive events. */
+    private static final int SNOW_API = 18;
+
+    static boolean festiveSnow() {
+        MRadminService service = MRadminService.get();
+        return service != null && service.apiVersion() >= SNOW_API && service.festiveSnow();
+    }
+
+    static boolean snowFree(at.marcelr.mrchunks.Loader loader) {
+        MRadminService service = MRadminService.get();
+        return service != null && service.apiVersion() >= SNOW_API && service.festiveSnowFree(ID, "loader:" + loader.id());
+    }
+
+    static int setSnowFree(at.marcelr.mrchunks.Loader loader, boolean free) {
+        MRadminService service = MRadminService.get();
+        if (service == null || service.apiVersion() < SNOW_API || loader.world() == null) {
+            return -1;
+        }
+        return service.festiveSnowFree(ID, "loader:" + loader.id(), loader.world(), loader.minChunkX(), loader.minChunkZ(),
+                loader.maxChunkX(), loader.maxChunkZ(), free);
+    }
+
     static String mapUrl() {
         MRadminService service = MRadminService.get();
         String url = service != null && service.apiVersion() >= MAP_API ? service.mapUrl() : null;

@@ -830,3 +830,15 @@ self-err-invite-full: "At most <max> invited players."
 self-err-invites-off: "Invites are switched off."
 self-err-banned: "You are banned from chunk loaders."
 self-err-no-permission: "You do not have the permission for that."
+
+# Festive snow (MRadmin, 23rd December to 2nd January)
+gui-snow-name: "<white>❄ Remove snow"
+gui-snow-lore:
+  - "<gray>Removes the event snow in the area"
+  - "<gray>and keeps it free until January."
+gui-snow-free-name: "<aqua>❄ Area kept free of snow"
+gui-snow-free-lore:
+  - "<gray>No event snow stays here."
+  - "<yellow>Click: let it snow again"
+snow-removed: "<prefix><hover:show_text:'<gray>Until the snow time is over no snow stays here. Normal snow is not touched.'><green>Snow at <white><name></white> removed (<n> layers).</hover>"
+snow-allowed: "<prefix><aqua>It may snow at <white><name></white> again."

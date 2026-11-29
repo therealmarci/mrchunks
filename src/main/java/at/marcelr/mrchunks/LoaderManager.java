@@ -282,6 +282,9 @@ public final class LoaderManager {
         if (loader.active()) {
             uncover(loader);
         }
+        if (plugin.mradmin().snowFree(loader)) {
+            plugin.mradmin().setSnowFree(loader, false);
+        }
         loaders.remove(loader.id());
         syncDummy(loader);
         unindex(loader);
@@ -321,6 +324,10 @@ public final class LoaderManager {
         }
         phaseChanged(loader);
         save();
+        if (plugin.mradmin().snowFree(loader)) {
+            // the area kept free of the festive snow follows the new size
+            plugin.mradmin().setSnowFree(loader, true);
+        }
         syncDummy(loader);
         plugin.border().loaderChanged(loader);
     }

@@ -830,3 +830,15 @@ self-err-invite-full: "Höchstens <max> eingeladene Spieler."
 self-err-invites-off: "Einladungen sind ausgeschaltet."
 self-err-banned: "Du bist von Chunkloadern gesperrt."
 self-err-no-permission: "Dafür fehlt dir die Berechtigung."
+
+# Festlicher Schnee (MRadmin, 23. Dezember bis 2. Januar)
+gui-snow-name: "<white>❄ Schnee entfernen"
+gui-snow-lore:
+  - "<gray>Entfernt den Event-Schnee im Bereich"
+  - "<gray>und hält ihn bis Januar schneefrei."
+gui-snow-free-name: "<aqua>❄ Bereich schneefrei"
+gui-snow-free-lore:
+  - "<gray>Hier bleibt kein Event-Schnee liegen."
+  - "<yellow>Klicken: wieder schneien lassen"
+snow-removed: "<prefix><hover:show_text:'<gray>Bis zum Ende der Schneezeit bleibt hier kein Schnee liegen. Normaler Schnee bleibt unangetastet.'><green>Schnee bei <white><name></white> entfernt (<n> Schichten).</hover>"
+snow-allowed: "<prefix><aqua>Bei <white><name></white> darf es wieder schneien."
