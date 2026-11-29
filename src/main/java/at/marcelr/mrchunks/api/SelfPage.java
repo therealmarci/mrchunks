@@ -596,9 +596,11 @@ final class SelfPage {
     private static String deckTone(LoaderStatus status) {
         return switch (status) {
             case LOCKED -> "bad";
-            case WARN, PAUSED, SHED -> "warn";
+            // paused (server pause, all loaders paused by an admin) or switched off by lag: orange
+            case PAUSED, SHED -> "warn";
             case INACTIVE -> "off";
-            case OK -> "good";
+            // conspicuous loaders still run - green like any running loader
+            case OK, WARN -> "good";
         };
     }
 
