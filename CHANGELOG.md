@@ -9,6 +9,10 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/), veröffen
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Schnee entfernen (festliche Events von MRadmin):** Solange der Schnee von MRadmin fällt (23. Dezember bis 2. Januar), gibt es in den Einstellungen eines Chunkloaders den Knopf **❄ Schnee entfernen**: Er entfernt den Event-Schnee im Bereich des Loaders und hält ihn bis Januar schneefrei (erneut klicken = wieder schneien lassen). Normaler Schnee bleibt unangetastet. Größe ändern nimmt den Bereich mit, Löschen hebt ihn auf. Braucht MRadmin mit Modul-API 18.
+- **Stream Deck:** Mit MRadmin und dem Stream-Deck-Plugin MRstreamdeck gibt es eine Taste pro eigenem (und geteiltem) Chunkloader - sie zeigt den Zustand und schaltet ihn per Druck an oder aus (gleiche Regeln wie auf der Spielerseite). Fürs Team (`mrchunks.admin.gui`) eine Taste mit den Chunkloader-Warnungen (gesperrt, durch Lags aus, auffällig). Braucht MRadmin mit Modul-API 17. Farbe: grün läuft (auch wenn auffällig), orange pausiert oder durch Lags abgeschaltet, rot gesperrt, grau aus.
+
 ## [STA-1.4.2-bu001] - 2026-11-16
 
 ### Neu

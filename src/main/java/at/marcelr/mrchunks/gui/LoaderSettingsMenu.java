@@ -28,6 +28,7 @@ import static at.marcelr.mrchunks.Messages.tag;
  */
 public final class LoaderSettingsMenu extends Menu {
 
+    private static final int[] SIX = {10, 11, 12, 14, 15, 16};
     private static final int[] FIVE = {9, 11, 13, 15, 17};
     private static final int[] FOUR = {10, 12, 14, 16};
     private static final int[] THREE = {11, 13, 15};
@@ -65,8 +66,10 @@ public final class LoaderSettingsMenu extends Menu {
         boolean manage = AdminActions.canManage(viewer, loader);
         boolean blocks = manage && !plugin.settings().item().blockChoices().isEmpty();
         boolean signal = manage && plugin.settings().loaders().restartSignal();
-        int count = 3 + (blocks ? 1 : 0) + (signal ? 1 : 0);
-        int[] slots = count == 5 ? FIVE : count == 4 ? FOUR : THREE;
+        // only while MRadmin lets it snow (festive events, 23rd December - 2nd January)
+        boolean snow = manage && plugin.mradmin().festiveSnow();
+        int count = 3 + (blocks ? 1 : 0) + (signal ? 1 : 0) + (snow ? 1 : 0);
+        int[] slots = count == 6 ? SIX : count == 5 ? FIVE : count == 4 ? FOUR : THREE;
         int next = 0;
 
         set(4, LoaderIcons.loader(plugin, loader, false));
@@ -87,6 +90,20 @@ public final class LoaderSettingsMenu extends Menu {
 
         if (signal) {
             signalButton(slots[next++], loader, tags);
+        }
+
+        if (snow) {
+            boolean free = plugin.mradmin().snowFree(loader);
+            set(slots[next++], Items.of(free ? Material.SNOW_BLOCK : Material.SNOWBALL)
+                    .name(messages.item(free ? "gui-snow-free-name" : "gui-snow-name", tags))
+                    .lore(messages.lore(free ? "gui-snow-free-lore" : "gui-snow-lore", tags)).build(), click -> {
+                int removed = plugin.mradmin().setSnowFree(loader, !free);
+                if (removed >= 0) {
+                    successSound();
+                    messages.send(viewer, free ? "snow-allowed" : "snow-removed", TagResolver.resolver(tags, tag("n", removed)));
+                }
+                render();
+            });
         }
 
         button(slots[next++], Material.NAME_TAG, "gui-rename-name", "gui-rename-lore", manage,

@@ -45,4 +45,5 @@ The menu of every active loader shows its last measurement against its limits - 
 > [!NOTE]
 > The redstone signal needs MRadmin on the server (it tells when the next restart comes). Without MRadmin the button is there, but there is no signal. On the web map a loader giving the signal shows as a redstone block.
 
+- **❄ Remove snow** only exists while MRadmin's Christmas snow falls on the server (23rd December to 2nd January, [Festive events](https://mrtechnology.marcelr.at/wiki/mradmin/events/)). The button removes the event snow in your loader's area and keeps it free until January - so farms keep running. Click again to let it snow there again. Normal snow (snowy biomes, placed by players) is never touched.
 - **Show border** draws a glowing fence at the outer edge of the area, visible through blocks and only for you. It disappears by itself after a while.

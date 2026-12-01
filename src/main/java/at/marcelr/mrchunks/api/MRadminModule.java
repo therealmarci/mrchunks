@@ -147,6 +147,28 @@ final class MRadminModule implements AdminModule, WebModule {
         return next == null ? -1 : next.millisLeft();
     }
 
+    /** {@link MRadminService#festiveSnow()}: the snow of MRadmin's festive events. */
+    private static final int SNOW_API = 18;
+
+    static boolean festiveSnow() {
+        MRadminService service = MRadminService.get();
+        return service != null && service.apiVersion() >= SNOW_API && service.festiveSnow();
+    }
+
+    static boolean snowFree(at.marcelr.mrchunks.Loader loader) {
+        MRadminService service = MRadminService.get();
+        return service != null && service.apiVersion() >= SNOW_API && service.festiveSnowFree(ID, "loader:" + loader.id());
+    }
+
+    static int setSnowFree(at.marcelr.mrchunks.Loader loader, boolean free) {
+        MRadminService service = MRadminService.get();
+        if (service == null || service.apiVersion() < SNOW_API || loader.world() == null) {
+            return -1;
+        }
+        return service.festiveSnowFree(ID, "loader:" + loader.id(), loader.world(), loader.minChunkX(), loader.minChunkZ(),
+                loader.maxChunkX(), loader.maxChunkZ(), free);
+    }
+
     static String mapUrl() {
         MRadminService service = MRadminService.get();
         String url = service != null && service.apiVersion() >= MAP_API ? service.mapUrl() : null;
@@ -528,7 +550,22 @@ final class MRadminModule implements AdminModule, WebModule {
     /** The player's own page (/web): permissions MRadmin checks beforehand, also while the player is offline. */
     @Override
     public Set<String> selfPermissions() {
-        return SelfPage.PERMISSIONS;
+        // plus the admin menu permission for the team keys of the Stream Deck (API 17)
+        Set<String> all = new java.util.HashSet<>(SelfPage.PERMISSIONS);
+        all.add(SelfPage.DECK_TEAM);
+        return Set.copyOf(all);
+    }
+
+    // ------------------------------------------- since MRadmin API 17 (1.16.0)
+
+    @Override
+    public List<at.marcelr.mradmin.api.DeckTile> deckTiles(at.marcelr.mradmin.api.SelfViewer viewer) {
+        return SelfPage.deckTiles(plugin, viewer);
+    }
+
+    @Override
+    public @Nullable String deckPress(at.marcelr.mradmin.api.SelfViewer viewer, String tile) {
+        return SelfPage.deckPress(plugin, viewer, tile);
     }
 
     @Override
